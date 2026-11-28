@@ -1,6 +1,8 @@
 [versions]
 agp = "9.4.1"
-kotlin = "2.0.21"
+# AGP 9.x compile le Kotlin en interne et exige KGP >= 2.2.10.
+# La version du plugin Compose doit être identique à celle de Kotlin.
+kotlin = "2.2.10"
 googleServices = "4.4.2"
 firebaseBom = "33.7.0"
 composeBom = "2024.12.01"

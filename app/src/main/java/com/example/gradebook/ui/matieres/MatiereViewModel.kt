@@ -8,6 +8,7 @@ import com.example.gradebook.util.Validators
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 data class MatieresUiState(
@@ -30,9 +31,17 @@ class MatiereViewModel(
 
     private fun loadMatieres() {
         viewModelScope.launch {
-            matiereRepository.getMatieresFlow().collect { list ->
-                _uiState.value = _uiState.value.copy(isLoading = false, matieres = list)
-            }
+            matiereRepository.getMatieresFlow()
+                .catch { ex ->
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = ex.localizedMessage
+                            ?: "Impossible de charger la liste des matières."
+                    )
+                }
+                .collect { list ->
+                    _uiState.value = _uiState.value.copy(isLoading = false, matieres = list)
+                }
         }
     }
 

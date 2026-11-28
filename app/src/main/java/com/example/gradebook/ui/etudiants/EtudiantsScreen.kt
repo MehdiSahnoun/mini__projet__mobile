@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -27,6 +28,7 @@ fun EtudiantsScreen(
     viewModel: EtudiantViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    var etudiantASupprimer by remember { mutableStateOf<Etudiant?>(null) }
 
     val filteredList = remember(uiState.etudiants, uiState.searchQuery) {
         if (uiState.searchQuery.isBlank()) uiState.etudiants
@@ -56,6 +58,15 @@ fun EtudiantsScreen(
                     navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = onNavigateToAddEtudiant,
+                icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                text = { Text("Ajouter un élève") },
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
+            )
         }
     ) { padding ->
         Column(
@@ -74,28 +85,69 @@ fun EtudiantsScreen(
                 singleLine = true
             )
 
+            if (uiState.errorMessage != null) {
+                Text(
+                    text = uiState.errorMessage!!,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
             if (uiState.isLoading) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
                 }
             } else if (filteredList.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Aucun élève inscrit.", style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        text = if (uiState.errorMessage != null) "Impossible de charger les élèves."
+                        else "Aucun élève inscrit.",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
                 }
             } else {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(bottom = 80.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(filteredList, key = { it.id }) { etudiant ->
                         EtudiantItemCard(
                             etudiant = etudiant,
                             onEdit = { onNavigateToEditEtudiant(etudiant) },
-                            onDelete = { viewModel.deleteEtudiant(etudiant.id) }
+                            onDelete = { etudiantASupprimer = etudiant }
                         )
                     }
                 }
             }
+        }
+
+        etudiantASupprimer?.let { etudiant ->
+            AlertDialog(
+                onDismissRequest = { etudiantASupprimer = null },
+                title = { Text("Supprimer l'élève ?") },
+                text = {
+                    Text(
+                        "${etudiant.prenom} ${etudiant.nom} et toutes ses notes " +
+                            "seront définitivement supprimés."
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            viewModel.deleteEtudiant(etudiant.id)
+                            etudiantASupprimer = null
+                        }
+                    ) {
+                        Text("Supprimer", color = MaterialTheme.colorScheme.error)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { etudiantASupprimer = null }) {
+                        Text("Annuler")
+                    }
+                }
+            )
         }
     }
 }

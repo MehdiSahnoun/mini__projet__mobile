@@ -12,9 +12,11 @@ import com.example.gradebook.data.repository.EtudiantRepository
 import com.example.gradebook.data.repository.MatiereRepository
 import com.example.gradebook.data.repository.NoteRepository
 import com.example.gradebook.util.MoyenneCalculator
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 data class MatiereMoyenneUiState(
@@ -55,6 +57,7 @@ class ReleveViewModel(
     val uiState: StateFlow<ReleveUiState> = _uiState.asStateFlow()
 
     private var allNotes: List<Note> = emptyList()
+    private var notesJob: Job? = null
 
     init {
         loadData()
@@ -73,32 +76,38 @@ class ReleveViewModel(
             )
 
             launch {
-                noteRepository.getNotesFlow().collect { notes ->
-                    allNotes = notes
-                    calculateClassStats()
-                    recalculateReleve()
-                }
+                noteRepository.getNotesFlow()
+                    .catch { ex -> showError(ex) }
+                    .collect { notes ->
+                        allNotes = notes
+                        calculateClassStats()
+                        recalculateReleve()
+                    }
             }
 
             launch {
-                matiereRepository.getMatieresFlow().collect { matieres ->
-                    _uiState.value = _uiState.value.copy(matieres = matieres)
-                    recalculateReleve()
-                }
+                matiereRepository.getMatieresFlow()
+                    .catch { ex -> showError(ex) }
+                    .collect { matieres ->
+                        _uiState.value = _uiState.value.copy(matieres = matieres)
+                        recalculateReleve()
+                    }
             }
 
             if (isEnseignant) {
-                etudiantRepository.getEtudiantsFlow().collect { etudiants ->
-                    val selected = _uiState.value.selectedEtudiant ?: etudiants.firstOrNull()
-                    _uiState.value = _uiState.value.copy(
-                        etudiants = etudiants,
-                        selectedEtudiant = selected,
-                        isLoading = false
-                    )
-                    if (selected != null) {
-                        loadNotesForSelectedEtudiant(selected.id)
+                etudiantRepository.getEtudiantsFlow()
+                    .catch { ex -> showError(ex) }
+                    .collect { etudiants ->
+                        val selected = _uiState.value.selectedEtudiant ?: etudiants.firstOrNull()
+                        _uiState.value = _uiState.value.copy(
+                            etudiants = etudiants,
+                            selectedEtudiant = selected,
+                            isLoading = false
+                        )
+                        if (selected != null) {
+                            loadNotesForSelectedEtudiant(selected.id)
+                        }
                     }
-                }
             } else {
                 if (user != null) {
                     val etudiantResult = etudiantRepository.getEtudiantByUid(user.uid)
@@ -125,12 +134,22 @@ class ReleveViewModel(
     }
 
     private fun loadNotesForSelectedEtudiant(etudiantId: String) {
-        viewModelScope.launch {
-            noteRepository.getNotesForEtudiantFlow(etudiantId).collect { notes ->
-                _uiState.value = _uiState.value.copy(notesEtudiant = notes)
-                recalculateReleve()
-            }
+        notesJob?.cancel()
+        notesJob = viewModelScope.launch {
+            noteRepository.getNotesForEtudiantFlow(etudiantId)
+                .catch { ex -> showError(ex) }
+                .collect { notes ->
+                    _uiState.value = _uiState.value.copy(notesEtudiant = notes)
+                    recalculateReleve()
+                }
         }
+    }
+
+    private fun showError(ex: Throwable) {
+        _uiState.value = _uiState.value.copy(
+            isLoading = false,
+            errorMessage = ex.localizedMessage ?: "Impossible de charger les données."
+        )
     }
 
     private fun recalculateReleve() {

@@ -12,10 +12,14 @@ service cloud.firestore {
     }
 
     function isEnseignant() {
-      return isAuth() && getUserRole() == 'ENSEIGNANT';
+      return isAuth()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && getUserRole() == 'ENSEIGNANT';
     }
 
     match /users/{userId} {
+      // Lecture ouverte aux utilisateurs connectés : la liste des élèves de
+      // l'enseignant est une requête sur toute la collection.
       allow read: if isAuth();
       allow write: if isAuth() && (request.auth.uid == userId || isEnseignant());
     }

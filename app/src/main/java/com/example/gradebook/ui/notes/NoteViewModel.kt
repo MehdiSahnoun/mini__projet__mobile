@@ -11,9 +11,11 @@ import com.example.gradebook.data.repository.MatiereRepository
 import com.example.gradebook.data.repository.NoteRepository
 import com.example.gradebook.util.Validators
 import com.google.firebase.Timestamp
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 data class NotesUiState(
@@ -39,31 +41,49 @@ class NoteViewModel(
     private val _uiState = MutableStateFlow(NotesUiState())
     val uiState: StateFlow<NotesUiState> = _uiState.asStateFlow()
 
+    private var notesJob: Job? = null
+
     init {
         loadData()
     }
 
     private fun loadData() {
         viewModelScope.launch {
-            etudiantRepository.getEtudiantsFlow().collect { etudiants ->
-                val currentSelected = _uiState.value.selectedEtudiant ?: etudiants.firstOrNull()
-                _uiState.value = _uiState.value.copy(
-                    etudiants = etudiants,
-                    selectedEtudiant = currentSelected
-                )
-                if (currentSelected != null) {
-                    observeNotesForEtudiant(currentSelected.id)
+            etudiantRepository.getEtudiantsFlow()
+                .catch { ex ->
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = ex.localizedMessage
+                            ?: "Impossible de charger les étudiants."
+                    )
                 }
-            }
+                .collect { etudiants ->
+                    val currentSelected = _uiState.value.selectedEtudiant ?: etudiants.firstOrNull()
+                    _uiState.value = _uiState.value.copy(
+                        etudiants = etudiants,
+                        selectedEtudiant = currentSelected
+                    )
+                    if (currentSelected != null) {
+                        observeNotesForEtudiant(currentSelected.id)
+                    }
+                }
         }
 
         viewModelScope.launch {
-            matiereRepository.getMatieresFlow().collect { matieres ->
-                _uiState.value = _uiState.value.copy(
-                    matieres = matieres,
-                    selectedMatiere = _uiState.value.selectedMatiere ?: matieres.firstOrNull()
-                )
-            }
+            matiereRepository.getMatieresFlow()
+                .catch { ex ->
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = ex.localizedMessage
+                            ?: "Impossible de charger les matières."
+                    )
+                }
+                .collect { matieres ->
+                    _uiState.value = _uiState.value.copy(
+                        matieres = matieres,
+                        selectedMatiere = _uiState.value.selectedMatiere ?: matieres.firstOrNull()
+                    )
+                }
         }
     }
 
@@ -85,10 +105,19 @@ class NoteViewModel(
     }
 
     private fun observeNotesForEtudiant(etudiantId: String) {
-        viewModelScope.launch {
-            noteRepository.getNotesForEtudiantFlow(etudiantId).collect { notes ->
-                _uiState.value = _uiState.value.copy(isLoading = false, notes = notes)
-            }
+        notesJob?.cancel()
+        notesJob = viewModelScope.launch {
+            noteRepository.getNotesForEtudiantFlow(etudiantId)
+                .catch { ex ->
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = ex.localizedMessage
+                            ?: "Impossible de charger les notes."
+                    )
+                }
+                .collect { notes ->
+                    _uiState.value = _uiState.value.copy(isLoading = false, notes = notes)
+                }
         }
     }
 

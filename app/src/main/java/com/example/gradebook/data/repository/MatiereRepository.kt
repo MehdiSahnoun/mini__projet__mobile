@@ -22,7 +22,8 @@ class MatiereRepository {
                 Matiere(
                     id = doc.id,
                     nom = doc.getString("nom") ?: "",
-                    coefficient = doc.getDouble("coefficient") ?: 1.0
+                    // getDouble() renvoie null si Firestore a stocké un entier (ex: 3)
+                    coefficient = (doc.get("coefficient") as? Number)?.toDouble() ?: 1.0
                 )
             } ?: emptyList()
             trySend(list)

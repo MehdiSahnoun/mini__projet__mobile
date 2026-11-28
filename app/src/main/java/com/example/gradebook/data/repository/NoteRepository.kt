@@ -77,7 +77,8 @@ class NoteRepository {
             etudiantId = doc.getString("etudiantId") ?: "",
             matiereId = doc.getString("matiereId") ?: "",
             type = type,
-            valeur = doc.getDouble("valeur") ?: 0.0,
+            // getDouble() renvoie null si Firestore a stocké un entier (ex: 20)
+            valeur = (doc.get("valeur") as? Number)?.toDouble() ?: 0.0,
             date = doc.getTimestamp("date") ?: Timestamp.now()
         )
     }

@@ -102,10 +102,14 @@ class AuthRepository {
                 }
             } catch (e: Exception) {
                 Log.e("AuthRepository", "Erreur sauvegarde profil Firestore", e)
+                // Ne pas laisser un compte Auth sans profil : le rôle serait perdu
+                // et l'utilisateur ne verrait pas les bons écrans.
+                runCatching { authResult.user?.delete()?.await() }
                 val msg = e.localizedMessage ?: ""
                 if (msg.contains("The database (default) does not exist", ignoreCase = true) || msg.contains("NOT_FOUND", ignoreCase = true)) {
-                    throw Exception("Compte créé dans Auth, mais la base Firestore n'a pas encore été créée dans la Console Firebase (projet gradebook-60c0a). Veuillez cliquer sur 'Créer une base de données' dans la Console Firebase.")
+                    throw Exception("La base Firestore n'existe pas encore pour le projet gradebook-60c0a. Créez-la dans la Console Firebase (Build > Firestore Database), puis réessayez.")
                 }
+                throw Exception("Impossible d'enregistrer le profil. Vérifiez que la base Firestore existe et que les règles sont publiées, puis réessayez.")
             }
 
             Result.success(user)
