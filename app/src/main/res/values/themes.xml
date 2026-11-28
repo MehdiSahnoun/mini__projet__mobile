@@ -1,9 +1,106 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Mini__projet_dev_mobile" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GradeBook" parent="Theme.Material3.Light">
+        <item name="colorPrimary">@color/bleu_fonce</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/bleu_clair</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/texte</item>
+        <item name="colorError">@color/rouge_erreur</item>
+        <item name="android:colorBackground">@color/fond</item>
+        <item name="android:windowBackground">@color/fond</item>
+        <!-- Barre de titre bleue avec texte blanc -->
+        <item name="actionBarSize">64dp</item>
+        <item name="actionBarStyle">@style/BarreTitre</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.GradeBook.Barre</item>
     </style>
 
-    <style name="Theme.Mini__projet_dev_mobile" parent="Base.Theme.Mini__projet_dev_mobile" />
+    <!-- Écrans de connexion et d'inscription : sans barre de titre -->
+    <style name="Theme.GradeBook.SansBarre">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="ThemeOverlay.GradeBook.Barre" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@color/white</item>
+    </style>
+
+    <style name="BarreTitre" parent="Widget.Material3.Light.ActionBar.Solid">
+        <item name="background">@color/bleu_fonce</item>
+        <item name="titleTextStyle">@style/BarreTitre.Texte</item>
+        <item name="elevation">0dp</item>
+        <item name="contentInsetStartWithNavigation">0dp</item>
+    </style>
+
+    <style name="BarreTitre.Texte" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Textes -->
+    <style name="TitreSection">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/texte</item>
+    </style>
+
+    <style name="TexteErreur">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/rouge_erreur</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="TextePuce" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Puce avec un simple contour -->
+    <style name="Puce" parent="Widget.Material3.Chip.Suggestion">
+        <item name="chipSurfaceColor">@android:color/transparent</item>
+        <item name="chipBackgroundColor">@android:color/transparent</item>
+        <item name="chipStrokeColor">@color/contour</item>
+        <item name="chipStrokeWidth">1dp</item>
+    </style>
+
+    <!-- Grand bouton aux coins arrondis -->
+    <style name="GrandBouton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="GrandBouton.Contour" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Bouton icône (modifier, supprimer) -->
+    <style name="BoutonIcone">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
+    </style>
+
+    <!-- Carte d'un élément de liste -->
+    <style name="CarteListe" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="cardBackgroundColor">@color/fond_carte</item>
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+
+    <!-- Carte d'un formulaire -->
+    <style name="CarteFormulaire" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardBackgroundColor">@color/fond_carte</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">4dp</item>
+    </style>
 </resources>

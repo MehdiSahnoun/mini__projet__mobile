@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/CarteListe">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textNom"
+                style="@style/TitreSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/bleu_fonce"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnModifier"
+            style="@style/BoutonIcone"
+            android:contentDescription="@string/btn_modifier"
+            android:src="@drawable/ic_edit"
+            app:tint="@color/bleu_fonce" />
+
+        <ImageButton
+            android:id="@+id/btnSupprimer"
+            style="@style/BoutonIcone"
+            android:contentDescription="@string/btn_supprimer"
+            android:src="@drawable/ic_delete"
+            app:tint="@color/rouge_erreur" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

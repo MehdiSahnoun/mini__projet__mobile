@@ -2,4 +2,28 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Couleurs de l'application -->
+    <color name="bleu_fonce">#FF1E3A5F</color>
+    <color name="bleu_clair">#FF3B6EA5</color>
+    <color name="fond">#FFF5F7FA</color>
+    <color name="texte">#FF1C1B1F</color>
+    <color name="texte_secondaire">#B31C1B1F</color>
+    <color name="contour">#FF79747E</color>
+    <color name="rouge_erreur">#FFB00020</color>
+
+    <!-- Fonds des cartes -->
+    <color name="fond_carte">#FFE6E0E9</color>
+    <color name="fond_carte_bienvenue">#FFE8DEF8</color>
+    <color name="fond_carte_menu">#FFE7E0EC</color>
+    <color name="fond_carte_deconnexion">#FFF9DEDC</color>
+
+    <color name="texte_carte_menu">#FF49454F</color>
+    <color name="texte_carte_deconnexion">#FF410E0B</color>
+
+    <!-- Relevé de notes -->
+    <color name="vert">#FF2E7D32</color>
+    <color name="rouge">#FFC62828</color>
+    <color name="fond_admis">#FFE8F5E9</color>
+    <color name="fond_ajourne">#FFFFEBEE</color>
 </resources>

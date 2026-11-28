@@ -1,3 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mini__projet_dev_mobile</string>
+    <string name="app_name">GradeBook</string>
+
+    <!-- Textes communs -->
+    <string name="hint_nom">Nom</string>
+    <string name="hint_prenom">Prénom</string>
+    <string name="hint_email">Adresse Email</string>
+    <string name="hint_mot_de_passe">Mot de passe</string>
+    <string name="btn_annuler">Annuler</string>
+    <string name="btn_enregistrer">Enregistrer</string>
+    <string name="btn_modifier">Modifier</string>
+    <string name="btn_supprimer">Supprimer</string>
+    <string name="btn_ajouter">Ajouter</string>
+    <string name="rechercher">Rechercher</string>
+    <string name="erreur_champs_vides">Veuillez remplir tous les champs.</string>
+    <string name="erreur_email">Adresse email invalide.</string>
+    <string name="erreur_enregistrement">Erreur d\'enregistrement</string>
+    <string name="erreur_suppression">Erreur lors de la suppression</string>
+    <string name="erreur_chargement">Impossible de charger les données.</string>
+    <string name="role_etudiant">Étudiant</string>
+    <string name="role_enseignant">Enseignant</string>
+
+    <!-- Connexion -->
+    <string name="connexion_sous_titre">Connexion à votre espace</string>
+    <string name="btn_connexion">Se connecter</string>
+    <string name="btn_pas_de_compte">Pas encore de compte ? S\'inscrire</string>
+    <string name="erreur_connexion">Échec de connexion</string>
+
+    <!-- Inscription -->
+    <string name="titre_inscription">Créer un compte</string>
+    <string name="hint_email_court">Email</string>
+    <string name="hint_confirmation">Confirmer mot de passe</string>
+    <string name="label_role">Rôle :</string>
+    <string name="hint_classe">Classe (ex: INFO-3A, Terminale S...)</string>
+    <string name="btn_inscription">S\'inscrire</string>
+    <string name="btn_deja_compte">Déjà un compte ? Se connecter</string>
+    <string name="erreur_champs_obligatoires">Veuillez remplir tous les champs obligatoires.</string>
+    <string name="erreur_classe">Veuillez saisir votre classe.</string>
+    <string name="erreur_mots_de_passe">Les mots de passe ne correspondent pas.</string>
+    <string name="erreur_mot_de_passe_court">Le mot de passe doit faire au moins 6 caractères.</string>
+    <string name="erreur_inscription">Échec d\'inscription</string>
+
+    <!-- Tableau de bord -->
+    <string name="titre_accueil">GradeBook - Tableau de Bord</string>
+    <string name="bonjour">Bonjour %1$s %2$s</string>
+    <string name="acces_rapide">Accès rapide</string>
+    <string name="menu_etudiants">Étudiants</string>
+    <string name="menu_matieres">Matières</string>
+    <string name="menu_notes">Notes</string>
+    <string name="menu_releve">Relevé de notes</string>
+    <string name="menu_profil">Mon Profil</string>
+    <string name="menu_deconnexion">Déconnexion</string>
+
+    <!-- Étudiants -->
+    <string name="titre_etudiants">Élèves Inscrits</string>
+    <string name="hint_recherche">Rechercher un élève par nom, prénom, classe...</string>
+    <string name="btn_ajouter_eleve">Ajouter un élève</string>
+    <string name="aucun_eleve">Aucun élève inscrit.</string>
+    <string name="erreur_chargement_eleves">Impossible de charger les élèves.</string>
+    <string name="nom_complet">%1$s %2$s</string>
+    <string name="info_etudiant">ID Élève: %1$s | Classe: %2$s</string>
+    <string name="confirmation_suppression">%1$s %2$s et toutes ses notes seront définitivement supprimés.</string>
+    <string name="eleve_enregistre">Élève enregistré.</string>
+    <string name="titre_suppression">Supprimer l\'élève ?</string>
+    <string name="etudiant_selectionne">%1$s %2$s (%3$s)</string>
+    <string name="selectionner_etudiant">Sélectionner un étudiant</string>
+
+    <!-- Ajout ou modification d'un étudiant -->
+    <string name="titre_ajout_etudiant">Ajouter un Étudiant</string>
+    <string name="titre_modif_etudiant">Modifier l\'Étudiant</string>
+    <string name="hint_nom_obligatoire">Nom *</string>
+    <string name="hint_prenom_obligatoire">Prénom *</string>
+    <string name="hint_numero">Numéro Étudiant *</string>
+    <string name="hint_classe_obligatoire">Classe / Section *</string>
+    <string name="hint_uid">UID Utilisateur (Optionnel - pour accès compte)</string>
+    <string name="erreur_champs_etudiant">Tous les champs obligatoires doivent être remplis.</string>
+
+    <!-- Matières -->
+    <string name="titre_matieres">Gestion des Matières</string>
+    <string name="titre_ajout_matiere">Ajouter une Matière</string>
+    <string name="titre_modif_matiere">Modifier la Matière</string>
+    <string name="hint_nom_matiere">Nom de la matière</string>
+    <string name="hint_coefficient">Coefficient (ex: 2.0)</string>
+    <string name="coefficient_par_defaut">1.0</string>
+    <string name="liste_matieres">Liste des matières</string>
+    <string name="aucune_matiere">Aucune matière enregistrée.</string>
+    <string name="coefficient">Coefficient : %1$s</string>
+    <string name="erreur_champs_matiere">Veuillez remplir le nom et le coefficient.</string>
+    <string name="erreur_coefficient">Le coefficient doit être un nombre supérieur à 0.</string>
+
+    <!-- Notes -->
+    <string name="titre_notes">Gestion des Notes</string>
+    <string name="titre_saisie_note">Saisie d\'une Note</string>
+    <string name="titre_modif_note">Modification de la Note</string>
+    <string name="label_etudiant">Étudiant</string>
+    <string name="label_matiere">Matière</string>
+    <string name="label_type">Type d\'évaluation :</string>
+    <string name="hint_note">Note (/20)</string>
+    <string name="btn_enregistrer_note">Enregistrer la note</string>
+    <string name="notes_de_l_etudiant">Notes de l\'étudiant sélectionné</string>
+    <string name="aucune_note">Aucune note enregistrée pour cet étudiant.</string>
+    <string name="matiere_inconnue">Matière inconnue</string>
+    <string name="note_titre">%1$s - [%2$s]</string>
+    <string name="note_valeur">Note: %1$s/20</string>
+    <string name="note_enregistree">Note enregistrée avec succès !</string>
+    <string name="erreur_selection">Veuillez sélectionner un étudiant et une matière.</string>
+    <string name="erreur_note">La note doit être une valeur numérique entre 0 et 20.</string>
+
+    <string name="type_ds">DS</string>
+    <string name="type_examen">EXAMEN</string>
+    <string name="type_tp">TP</string>
+
+    <!-- Relevé de notes -->
+    <string name="titre_releve">Relevé de Notes</string>
+    <string name="releve_de">Relevé de : %1$s %2$s</string>
+    <string name="moyenne_sur_20">%1$s / 20</string>
+    <string name="moyenne_absente">-- / 20</string>
+    <string name="note_sur_20">%1$s/20</string>
+    <string name="valeur_absente">-</string>
+    <string name="stat_moyenne_classe">Moy. Classe</string>
+    <string name="stat_meilleure_note">Meilleure Note</string>
+    <string name="stat_plus_faible_note">Plus Faible Note</string>
+    <string name="detail_par_matiere">Détail par Matière</string>
+    <string name="releve_matiere">%1$s (Coeff %2$s)</string>
+    <string name="pas_de_note">Pas de note</string>
+    <string name="puce_note">%1$s: %2$s</string>
+    <string name="erreur_aucun_profil_etudiant">Aucun profil étudiant associé à ce compte.</string>
+
+    <!-- Profil -->
+    <string name="infos_personnelles">Informations personnelles</string>
+    <string name="role_actuel">Rôle : %1$s</string>
+    <string name="changer_mot_de_passe">Changer le mot de passe (Optionnel)</string>
+    <string name="hint_nouveau_mot_de_passe">Nouveau mot de passe</string>
+    <string name="hint_confirmation_nouveau">Confirmer nouveau mot de passe</string>
+    <string name="btn_enregistrer_modifications">Enregistrer les modifications</string>
+    <string name="btn_deconnexion">Se déconnecter</string>
+    <string name="profil_mis_a_jour">Profil mis à jour avec succès !</string>
+    <string name="erreur_nom_prenom">Le nom et le prénom ne peuvent pas être vides.</string>
+    <string name="erreur_nouveaux_mots_de_passe">Les nouveaux mots de passe ne correspondent pas.</string>
+    <string name="erreur_nouveau_mot_de_passe_court">Le mot de passe doit contenir au moins 6 caractères.</string>
+    <string name="erreur_mise_a_jour">Erreur de mise à jour</string>
+    <string name="erreur_mise_a_jour_mot_de_passe">Erreur de mise à jour du mot de passe</string>
 </resources>

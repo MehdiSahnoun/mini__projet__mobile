@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond d'une puce à choix : coloré seulement quand elle est cochée -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/fond_carte_bienvenue" android:state_checked="true" />
+    <item android:color="@android:color/transparent" />
+</selector>
